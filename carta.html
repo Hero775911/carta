@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mi Carta 💌</title>
+
+<style>
+body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Georgia', serif;
+    overflow: hidden;
+}
+
+/* Contenedor con perspectiva */
+.carta-contenedor {
+    perspective: 1200px;
+}
+
+/* Carta */
+.carta {
+    width: 340px;
+    height: 220px;
+    background: #fff;
+    position: relative;
+    border-radius: 10px;
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    transform-style: preserve-3d;
+    transition: all 1.5s ease;
+    overflow: hidden;
+}
+
+/* Tapa */
+.tapa {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #f8b3c8, #fce4ec);
+    transform-origin: top;
+    transition: transform 1.5s ease;
+    z-index: 2;
+    border-radius: 10px;
+}
+
+.tapa::after {
+    content: "💖";
+    position: absolute;
+    font-size: 40px;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+}
+
+/* Contenido */
+.contenido {
+    position: absolute;
+    inset: 0;
+    padding: 10px;
+    opacity: 0;
+    transition: opacity 1s ease 1s;
+}
+
+/* Abierta */
+.carta.abierta .tapa {
+    transform: rotateX(-180deg);
+}
+
+.carta.abierta .contenido {
+    opacity: 1;
+}
+
+/* ===== CONTENIDO CENTRADO ===== */
+.carta.centrada {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    width: 80vw;
+    max-width: 700px;
+    height: 80vh;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+}
+
+/* PDF */
+iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    border-radius: 8px;
+}
+
+/* Botón */
+button {
+    position: absolute;
+    bottom: 40px;
+    padding: 12px 30px;
+    font-size: 18px;
+    background: #ff5e78;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    cursor: pointer;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.3);
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+button.oculto {
+    display: none;
+}
+</style>
+</head>
+
+<body>
+
+<div class="carta-contenedor">
+    <div class="carta" id="carta">
+        <div class="tapa"></div>
+        <div class="contenido">
+            <iframe src="carta.pdf"></iframe>
+        </div>
+    </div>
+</div>
+
+<button id="btn" onclick="abrirCarta()">Ábreme 💌</button>
+
+<script>
+function abrirCarta() {
+    const carta = document.getElementById("carta");
+    const boton = document.getElementById("btn");
+
+    carta.classList.add("abierta");
+    boton.classList.add("oculto");
+
+    // Centrar después de la animación
+    setTimeout(() => {
+        carta.classList.add("centrada");
+    }, 1600);
+}
+</script>
+
+</body>
+</html>
